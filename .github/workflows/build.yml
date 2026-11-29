@@ -1,0 +1,22 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Zip'i ac
+        run: unzip -q *.zip -d proje
+      - name: Derle
+        run: |
+          cd "$(dirname "$(find proje -name gradlew | head -1)")"
+          chmod +x gradlew
+          ./gradlew build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jar
+          path: proje/**/build/libs/*.jar
